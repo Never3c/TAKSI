@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html class="light" lang="sv"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sigtuna Taxi Ecosystem Overview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "background": "#f9f9ff",
+              "primary-fixed": "#d6e4f9",
+              "on-primary-fixed": "#0f1c2c",
+              "primary-fixed-dim": "#bac8dc",
+              "on-primary-container": "#778598",
+              "on-secondary-fixed-variant": "#5e4200",
+              "on-secondary-container": "#6a4b00",
+              "on-tertiary": "#ffffff",
+              "on-secondary": "#ffffff",
+              "surface-bright": "#f9f9ff",
+              "outline": "#74777d",
+              "surface-container-highest": "#d7e2ff",
+              "surface-container": "#e8edff",
+              "error-container": "#ffdad6",
+              "secondary-container": "#fcb812",
+              "surface-variant": "#d7e2ff",
+              "surface-dim": "#cfdaf6",
+              "inverse-primary": "#bac8dc",
+              "secondary-fixed": "#ffdea7",
+              "surface-container-high": "#e0e8ff",
+              "primary-container": "#0f1c2c",
+              "on-tertiary-fixed": "#002020",
+              "on-surface-variant": "#44474c",
+              "tertiary-fixed": "#93f2f2",
+              "outline-variant": "#c4c6cc",
+              "surface-tint": "#525f71",
+              "on-surface": "#101b30",
+              "on-primary": "#ffffff",
+              "tertiary-fixed-dim": "#76d6d5",
+              "tertiary-container": "#002020",
+              "inverse-surface": "#263046",
+              "on-tertiary-fixed-variant": "#004f4f",
+              "surface": "#f9f9ff",
+              "inverse-on-surface": "#edf0ff",
+              "primary": "#000000",
+              "on-tertiary-container": "#289291",
+              "error": "#ba1a1a",
+              "secondary-fixed-dim": "#ffbb1e",
+              "on-error-container": "#93000a",
+              "surface-container-low": "#f1f3ff",
+              "on-primary-fixed-variant": "#3a4859",
+              "tertiary": "#000000",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary-fixed": "#271900",
+              "on-error": "#ffffff",
+              "secondary": "#7c5800",
+              "on-background": "#101b30"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(12px);
+      }
+      .screen-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: rgba(0,0,0,0.8);
+        backdrop-filter: blur(8px);
+        align-items: center;
+        justify-content: center;
+      }
+      .screen-overlay.active {
+        display: flex;
+      }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface">
+<!-- Modal View for Simulated Screens -->
+<div class="screen-overlay" id="screenViewer" onclick="closeScreen()">
+<div class="relative max-w-lg w-full h-[80vh] bg-white rounded-3xl overflow-hidden shadow-2xl m-4" onclick="event.stopPropagation()">
+<button class="absolute top-4 right-4 z-50 w-10 h-10 bg-black/10 hover:bg-black/20 rounded-full flex items-center justify-center transition-colors" onclick="closeScreen()">
+<span class="material-symbols-outlined">close</span>
+</button>
+<div class="w-full h-full" id="screenContent">
+<!-- Dynamic Content Injected Here -->
+</div>
+</div>
+</div>
+<header class="w-full sticky top-0 z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md shadow-sm shadow-slate-200/50 dark:shadow-none no-border">
+<nav class="flex justify-between items-center px-8 py-4 max-w-full mx-auto">
+<div class="text-2xl font-black text-slate-950 dark:text-white uppercase tracking-tighter">
+            Sigtuna Taxi
+        </div>
+<div class="hidden md:flex gap-8 items-center" id="nav-tabs">
+<button class="nav-tab font-manrope font-bold text-lg tracking-tight border-b-2 border-secondary pb-1 text-slate-950" onclick="filterView('ecosystem', this)">Ecosystem</button>
+<button class="nav-tab font-manrope font-bold text-lg tracking-tight text-slate-500 hover:text-slate-950 transition-colors border-b-2 border-transparent pb-1" onclick="filterView('customer', this)">Customer</button>
+<button class="nav-tab font-manrope font-bold text-lg tracking-tight text-slate-500 hover:text-slate-950 transition-colors border-b-2 border-transparent pb-1" onclick="filterView('driver', this)">Driver</button>
+<button class="nav-tab font-manrope font-bold text-lg tracking-tight text-slate-500 hover:text-slate-950 transition-colors border-b-2 border-transparent pb-1" onclick="filterView('admin', this)">Admin</button>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-lg transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface">notifications</span>
+</button>
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-lg transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface">account_circle</span>
+</button>
+</div>
+</nav>
+</header>
+<main class="max-w-7xl mx-auto px-6 py-12 lg:py-20">
+<!-- Hero Section -->
+<section class="mb-20" id="hero-section">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+<div>
+<h1 class="font-headline font-extrabold text-5xl lg:text-7xl text-primary tracking-tighter mb-6 leading-[1.1]">
+                    Sigtuna Taxi <br/>
+<span class="text-secondary">Ecosystem Overview</span>
+</h1>
+<p class="text-on-surface-variant text-lg lg:text-xl max-w-xl leading-relaxed">
+                    The Precision Navigator is a high-end concierge mobility framework designed to bridge the gap between premium service and digital efficiency.
+                </p>
+<div class="mt-8 flex gap-4">
+<div class="flex items-center gap-2 px-4 py-2 bg-secondary-container rounded-full">
+<span class="w-2 h-2 bg-secondary rounded-full animate-pulse"></span>
+<span class="font-label text-sm font-bold uppercase tracking-wider text-on-secondary-container">System Active</span>
+</div>
+</div>
+</div>
+<div class="relative rounded-[2rem] overflow-hidden aspect-video bg-surface-container-low shadow-2xl border border-outline-variant/10">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGmQ1sECQ2W8Dfo7Y0_nC6Fiv2HtxuWjfYHq_ZAA4EsHhv1KiKgdZLYuKf5bfQreBz903N6pQPEn-EWh0gkSrhqjv_KfTY-wKAbDSZ3nOPHnpKogsi1M-mgd4L4G3B_ZwxyZDaUKb_tSgYApQQ_qiORCx9RZmvKxNaRvfDO7Yw_GbYj8RWCwSxSlwu4IkHaXNQuuY6EQ5xqY6TsunnErw4ceyVTOh72AeSCBy9pEiwXbqvBqKAPjKzoABR2yo1b5gYhEm3HQ_g41tc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent"></div>
+</div>
+</div>
+</section>
+<!-- ... all the rest of your HTML stays exactly the same ... -->
+<footer class="w-full py-12 mt-20 bg-slate-50 border-t border-slate-200/50">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center px-8 gap-6">
+<div class="font-inter text-xs tracking-normal text-slate-400">
+            © 2024 Sigtuna Taxi Service. All rights reserved.
+        </div>
+<div class="flex gap-8">
+<a class="font-inter text-xs tracking-normal text-slate-400 hover:text-primary transition-colors underline underline-offset-4" href="#">Privacy Policy</a>
+<a class="font-inter text-xs tracking-normal text-slate-400 hover:text-primary transition-colors underline underline-offset-4" href="#">Terms of Service</a>
+<a class="font-inter text-xs tracking-normal text-slate-400 hover:text-primary transition-colors underline underline-offset-4" href="#">API Docs</a>
+</div>
+</div>
+</footer>
+
+<!-- EXISTING SCRIPT STAYS UNTCHED -->
+<script>
+    function filterView(category, tabElement) {
+        const sections = document.querySelectorAll('.category-section');
+        const tabs = document.querySelectorAll('.nav-tab');
+        const hero = document.getElementById('hero-section');
+
+        tabs.forEach(tab => {
+            tab.classList.remove('border-secondary', 'text-slate-950');
+            tab.classList.add('border-transparent', 'text-slate-500');
+        });
+        tabElement.classList.add('border-secondary', 'text-slate-950');
+        tabElement.classList.remove('border-transparent', 'text-slate-500');
+
+        if (category === 'ecosystem') {
+            hero.style.display = 'block';
+            sections.forEach(s => s.classList.remove('hidden'));
+        } else {
+            hero.style.display = 'none';
+            sections.forEach(s => {
+                if (s.getAttribute('data-category') === category) {
+                    s.classList.remove('hidden');
+                } else {
+                    s.classList.add('hidden');
+                }
+            });
+        }
+        
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openScreen(id, title, icon) {
+        const viewer = document.getElementById('screenViewer');
+        const content = document.getElementById('screenContent');
+        content.innerHTML = `<div class="flex flex-col items-center justify-center h-full bg-background p-12 text-center">
+            <div class="w-24 h-24 rounded-3xl bg-primary-container flex items-center justify-center mb-6">
+                <span class="material-symbols-outlined text-5xl text-on-primary">${icon}</span>
+            </div>
+            <h3 class="font-headline text-3xl font-extrabold text-primary mb-2">${title}</h3>
+            <p class="text-on-surface-variant mb-8">System ID: ${id}</p>
+            <div class="w-full max-w-sm p-6 border-2 border-dashed border-outline-variant/30 rounded-2xl">
+                <p class="text-sm font-label uppercase tracking-widest text-outline">Simulated Content for ${id}</p>
+                <div class="h-32 mt-4 bg-surface-container rounded-xl flex items-center justify-center">
+                    <span class="material-symbols-outlined animate-spin text-outline">progress_activity</span>
+                </div>
+            </div>
+            <button onclick="closeScreen()" class="mt-8 px-8 py-3 bg-primary text-on-primary rounded-full font-bold hover:bg-secondary transition-colors">
+                Back to Ecosystem
+            </button>
+        </div>`;
+        viewer.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function openBankIDScreen() {
+        const viewer = document.getElementById('screenViewer');
+        const content = document.getElementById('screenContent');
+        content.innerHTML = `<div class="h-full w-full overflow-y-auto bg-surface-bright flex flex-col p-6 font-body">
+            <div class="flex flex-col items-center mt-12 mb-8">
+                <span class="material-symbols-outlined text-4xl text-primary">local_taxi</span>
+                <h1 class="font-headline text-2xl font-black mt-2">Sigtuna Taxi</h1>
+            </div>
+            <div class="bg-white rounded-[2rem] p-8 shadow-xl border border-outline-variant/10">
+                <div class="flex p-1 bg-surface-container-low rounded-2xl mb-8">
+                    <button class="flex-1 py-3 text-sm font-semibold rounded-xl bg-white text-primary shadow-sm">BankID</button>
+                    <button class="flex-1 py-3 text-sm font-medium text-on-primary-container">Phone</button>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest mb-2">Social Security Number</label>
+                        <input type="text" placeholder="YYYYMMDD-XXXX" class="w-full bg-surface-container-low border-0 rounded-2xl px-6 py-4 text-lg">
+                    </div>
+                    <button class="w-full bg-secondary text-on-secondary font-bold py-5 rounded-2xl flex items-center justify-center gap-3">
+                        <span class="material-symbols-outlined">lock_open</span>
+                        <span>Open BankID</span>
+                    </button>
+                    <div class="flex items-center justify-center gap-2 py-1">
+                        <div class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></div>
+                        <p class="text-xs">Ready to verify with BankID app</p>
+                    </div>
+                    <div class="pt-6 border-t border-outline-variant/10">
+                        <p class="text-[11px] text-on-surface-variant/70 text-center leading-relaxed">
+                            BankID is a secure verification method. Your security is our highest priority.
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-8 text-center">
+                    <a href="#" class="text-xs font-bold underline">Don't have BankID?</a>
+                </div>
+            </div>
+        </div>`;
+        viewer.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeScreen() {
+        document.getElementById('screenViewer').classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+</script>
+
+<!-- ADDED JS LINK -->
+<script src="app.js"></script>
+<link rel="stylesheet" href="styles.css"> 
+<script src="script.js"></script>
+</body></html>
